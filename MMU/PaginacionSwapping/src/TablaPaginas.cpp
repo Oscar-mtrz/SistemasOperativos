@@ -1,4 +1,4 @@
-#include "include/TablasPaginas.h"
+#include "TablaPaginas.h"
 #include <iostream>
 #include <algorithm>
 using namespace std;
