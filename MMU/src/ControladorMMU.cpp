@@ -1,4 +1,3 @@
-
 #include "ControladorMMU.h"
 #include <iostream>
 #include <fstream>
@@ -57,15 +56,25 @@ bool ControladorMMU::reemplazarPagina() {
         return false;
     }
 
+    // Guardamos el marco antes de modificar la tabla.
     int marco = pagina.numeroMarco;
 
+    // Enviamos la pagina al espacio de intercambio.
     if (!administrador.enviarASwap(
         victima.pid, victima.numeroPagina, bloque)) {
         fifo.registrarEntrada(victima.pid, victima.numeroPagina);
         return false;
     }
 
-    marcos[marco] = -1;
+    // Liberamos el marco fisico en MemoriaPrincipal.
+    if (!memoria.liberarMarcos(victima.pid, victima.numeroPagina)) {
+        administrador.recuperarDeSwap(
+            victima.pid, victima.numeroPagina, marco);
+
+        fifo.registrarEntrada(victima.pid, victima.numeroPagina);
+        return false;
+    }
+
     bloquesSwap[bloque] = victima.pid;
 
     return true;
@@ -92,30 +101,37 @@ bool ControladorMMU::recuperarPagina(int pid, int numeroPagina) {
         return false;
     }
 
-    int marco = buscarMarcoLibre();
+    int marco;
 
-    while (marco == -1) {
+    // Intentamos conseguir un marco fisico.
+    while (!memoria.asignarMarcos(pid, numeroPagina, marco)) {
+
+        // Si no hay espacio, reemplazamos otra pagina.
         if (!reemplazarPagina()) {
             return false;
         }
-
-        marco = buscarMarcoLibre();
     }
 
+    // Actualizamos la tabla para indicar que la pagina regreso a RAM.
     if (!administrador.recuperarDeSwap(
         pid, numeroPagina, marco)) {
+
+        memoria.liberarMarcos(pid, numeroPagina);
         return false;
     }
 
+    // Liberamos el bloque que estaba utilizando en SWAP.
     bloquesSwap[bloque] = -1;
-    marcos[marco] = pid;
 
+    // Registramos nuevamente la pagina en FIFO.
     if (!fifo.registrarEntrada(pid, numeroPagina)) {
         return false;
     }
-
     return true;
 }
+
+  
+ 
 
 
 void ControladorMMU::leerAsignaciones(const string& carpeta) {
@@ -177,31 +193,35 @@ bool ControladorMMU::procesarSolicitud(int pid, int memoriaMB) {
     }
 
     for (int i = 0; i < static_cast<int>(tabla->paginas.size()); i++) {
-        int marco = buscarMarcoLibre();
+        int marco;
 
-        while (marco == -1) {
+        // Intentamos asignar un marco fisico.
+        while (!memoria.asignarMarcos(pid, i, marco)) {
+
+            // Si no hay marcos libres, reemplazamos una pagina.
             if (!reemplazarPagina()) {
                 liberarProceso(pid);
                 return false;
             }
-
-            marco = buscarMarcoLibre();
         }
 
+        // Actualizamos la tabla de paginas.
         if (!administrador.asignarMarco(pid, i, marco)) {
+            memoria.liberarMarcos(pid, i);
             liberarProceso(pid);
             return false;
         }
 
-        marcos[marco] = pid;
-
+        // Registramos la pagina en FIFO.
         if (!fifo.registrarEntrada(pid, i)) {
+            memoria.liberarMarcos(pid, i);
             liberarProceso(pid);
             return false;
         }
     }
 
     actualizarEstado(pid, "En memoria");
+
     return true;
 }
 
@@ -237,16 +257,15 @@ void ControladorMMU::liberarProceso(int pid) {
     for (int i = 0; i < static_cast<int>(tabla->paginas.size()); i++) {
         Pagina& pagina = tabla->paginas[i];
 
+        // Eliminamos la pagina de la cola FIFO.
         fifo.eliminarPagina(pid, i);
 
+        // Si esta en RAM, liberamos su marco fisico.
         if (pagina.ubicacion == ubicacionPagina::RAM) {
-            int marco = pagina.numeroMarco;
-
-            if (marco >= 0 && marco < TOTAL_MARCOS) {
-                marcos[marco] = -1;
-            }
+            memoria.liberarMarcos(pid, i);
         }
 
+        // Si esta en SWAP, liberamos su bloque.
         if (pagina.ubicacion == ubicacionPagina::SWAP) {
             int bloque = pagina.bloqueSwap;
 
@@ -255,10 +274,13 @@ void ControladorMMU::liberarProceso(int pid) {
             }
         }
 
+        // Reiniciamos la informacion de la pagina.
         administrador.liberarPagina(pid, i);
     }
 
+    // Eliminamos la tabla del proceso.
     gestor.eliminarTabla(pid);
+
     actualizarEstado(pid, "Terminado");
 
     cout << "Memoria liberada para PID " << pid << ".\n";

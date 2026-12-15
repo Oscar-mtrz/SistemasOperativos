@@ -1,4 +1,3 @@
-
 #ifndef CONTROLADOR_MMU_H
 #define CONTROLADOR_MMU_H
 
@@ -22,9 +21,8 @@ private:
     MemoriaPrincipal& memoria;
 
     ReemplazoFIFO fifo;
-
+    
     std::vector<int> bloquesSwap;
-    std::vector<SolicitudMMU> solicitudes;
 
     int buscarBloqueLibre();
     bool reemplazarPagina();
