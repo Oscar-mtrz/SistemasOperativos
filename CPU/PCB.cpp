@@ -88,3 +88,39 @@ Proceso* AdministradorPCB::buscarProceso(int PID){
 
     return nullptr;
 }
+
+std::string estadoATexto(Estado estado){
+    switch (estado){
+        case Estado::NEW:
+            return "New";
+        case Estado::READY:
+            return "Ready";
+        case Estado::RUNNING:
+            return "Running";
+        case Estado::WAITING:
+            return "Waiting";
+        case Estado::TERMINATED:
+            return "Terminated";
+        default:
+            return "Unknown";
+    }
+}
+
+void AdministradorPCB::mostrarProcesos(){
+    std::cout << "\n";
+    std::cout << "========== PROCESOS ==========\n";
+    std::cout << "PID\tPPID\tNOMBRE\tPRIORIDAD\tTICKS\tSTATUS\n";
+
+    for (const auto& p : procesos){
+        std::cout
+            << p.PID << "\t"
+            << p.PPID << "\t"
+            << p.nombre << "\t"
+            << p.prioridad << "\t\t"
+            << p.ticksRestantes << "\t"
+            << estadoATexto(p.estado)
+            << "\n";
+    }
+
+    std::cout << "==============================\n";
+}
