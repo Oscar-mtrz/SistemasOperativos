@@ -7,7 +7,7 @@ const int tamanio_ram_MB=1024;
 const int total_marcos=tamanio_ram_MB/tamanio_pagina_MB;
 
 enum class ubicacionPagina{
-    RAM, SWAP
+    SIN_ASIGNAR, RAM, SWAP
 };
 
 struct Pagina{
@@ -16,6 +16,7 @@ struct Pagina{
     ubicacionPagina ubicacion;
     int numeroMarco;
     int bloqueSwap;
+    int tamanioUtilizadoMB;
 };
 
 struct TablaPaginas{
