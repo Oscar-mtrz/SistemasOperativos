@@ -4,6 +4,7 @@
 
 #include "AdministradorPaginas.h"
 #include "ReemplazoFIFO.h"
+#include "MemoriaPrincipal.h"
 #include <string>
 #include <vector>
 
@@ -18,19 +19,20 @@ class ControladorMMU {
 private:
     GestorTablasPaginas& gestor;
     AdministradorPaginas& administrador;
+    MemoriaPrincipal& memoria;
+
     ReemplazoFIFO fifo;
 
-    std::vector<int> marcos;
     std::vector<int> bloquesSwap;
     std::vector<SolicitudMMU> solicitudes;
 
-    int buscarMarcoLibre();
     int buscarBloqueLibre();
     bool reemplazarPagina();
 
 public:
     ControladorMMU(GestorTablasPaginas& gestorTablas,
-                   AdministradorPaginas& admin);
+               AdministradorPaginas& admin,
+               MemoriaPrincipal& memoriaPrincipal);
 
     void leerAsignaciones(const std::string& carpeta);
     bool procesarSolicitud(int pid, int memoriaMB);

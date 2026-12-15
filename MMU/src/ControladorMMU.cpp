@@ -8,25 +8,16 @@
 using namespace std;
 namespace fs = std::filesystem;
 
-const int TOTAL_MARCOS = 16;
 const int TOTAL_BLOQUES_SWAP = 64;
 
 ControladorMMU::ControladorMMU(
     GestorTablasPaginas& gestorTablas,
-    AdministradorPaginas& admin
+    AdministradorPaginas& admin,
+    MemoriaPrincipal& memoriaPrincipal
 ) : gestor(gestorTablas),
     administrador(admin),
-    marcos(TOTAL_MARCOS, -1),
+    memoria(memoriaPrincipal),
     bloquesSwap(TOTAL_BLOQUES_SWAP, -1) {
-}
-
-int ControladorMMU::buscarMarcoLibre() {
-    for (int i = 0; i < TOTAL_MARCOS; i++) {
-        if (marcos[i] == -1) {
-            return i;
-        }
-    }
-    return -1;
 }
 
 int ControladorMMU::buscarBloqueLibre() {
