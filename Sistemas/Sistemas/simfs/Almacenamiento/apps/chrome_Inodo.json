@@ -1,0 +1,21 @@
+{
+    "name": "chrome.app",
+    "path": "/apps/chrome.app",
+    "type": "APP",
+    "requiredMemoryMB": 20,
+    "requiredDiskMB": 150,
+    "priority": 3,
+    "ticksRequired": 12,
+    "createTick": 0,
+    "sizeBytes": 80,
+    "permissions": "rwx",
+    "inode": 101,
+    "blocks": [
+        0,
+        1,
+        2,
+        3
+    ],
+    "creationDate": "2026-12-15 10:17:41",
+    "lastAccessDate": "2026-12-15 10:17:41"
+}

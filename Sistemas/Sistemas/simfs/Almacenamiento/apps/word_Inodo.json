@@ -1,0 +1,19 @@
+{
+    "name": "word.app",
+    "path": "/apps/word.app",
+    "type": "APP",
+    "requiredMemoryMB": 20,
+    "requiredDiskMB": 50,
+    "priority": 1,
+    "ticksRequired": 7,
+    "createTick": 0,
+    "sizeBytes": 36,
+    "permissions": "rwx",
+    "inode": 105,
+    "blocks": [
+        11,
+        12
+    ],
+    "creationDate": "2026-12-15 10:17:41",
+    "lastAccessDate": "2026-12-15 10:17:56"
+}

@@ -1,0 +1,22 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "C++: compilar proyecto",
+            "command": "/usr/bin/g++",
+            "args": [
+                "-std=c++17", "-Wall", "-g",
+                "-I${fileDirname}",
+                "${fileDirname}/main.cpp",
+                "${fileDirname}/SistemaArchivos.cpp",
+                "-o", "${fileDirname}/so_sim"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": ["$gcc"],
+            "group": { "kind": "build", "isDefault": true }
+        }
+    ]
+}
