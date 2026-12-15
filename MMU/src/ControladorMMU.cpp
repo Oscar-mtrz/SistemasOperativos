@@ -41,7 +41,7 @@ bool ControladorMMU::reemplazarPagina() {
         victima.numeroPagina < 0 ||
         victima.numeroPagina >= static_cast<int>(tabla->paginas.size())) {
         return false;
-    }
+   }
 
     Pagina& pagina = tabla->paginas[victima.numeroPagina];
 
@@ -58,6 +58,9 @@ bool ControladorMMU::reemplazarPagina() {
 
     // Guardamos el marco antes de modificar la tabla.
     int marco = pagina.numeroMarco;
+    if (marco < 0) {
+        return false;
+    }
 
     // Enviamos la pagina al espacio de intercambio.
     if (!administrador.enviarASwap(
@@ -124,9 +127,11 @@ bool ControladorMMU::recuperarPagina(int pid, int numeroPagina) {
     bloquesSwap[bloque] = -1;
 
     // Registramos nuevamente la pagina en FIFO.
-    if (!fifo.registrarEntrada(pid, numeroPagina)) {
+    if (!fifo.registrarEntrada(pid, numeroPagina) &&
+        !fifo.estaEnCola(pid, numeroPagina)) {
         return false;
     }
+
     return true;
 }
 

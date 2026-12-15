@@ -6,7 +6,9 @@ using namespace std;
 int main(){
     GestorTablasPaginas gestor;
     AdministradorPaginas administrador(gestor);
-    ControladorMMU mmu(gestor,administrador);
+    MemoriaPrincipal memoria;
+
+    ControladorMMU mmu(gestor, administrador, memoria);
 
     cout<<"=== PRUEBA DE SWAPPING ===\n";
 

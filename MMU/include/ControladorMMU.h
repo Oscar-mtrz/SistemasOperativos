@@ -21,8 +21,9 @@ private:
     MemoriaPrincipal& memoria;
 
     ReemplazoFIFO fifo;
-    
+
     std::vector<int> bloquesSwap;
+    std::vector<SolicitudMMU> solicitudes;
 
     int buscarBloqueLibre();
     bool reemplazarPagina();
