@@ -59,3 +59,32 @@ bool AdministradorPCB::existeProcesoActivo(std::string nombre){
 
     return false;
 }
+
+void AdministradorPCB::cambiarEstado(
+    int PID,
+    Estado nuevoEstado
+){
+    Proceso* p = buscarProceso(PID);
+
+    if (p == nullptr){
+        std::cout << "PID no encontrado!\n";
+        return;
+    }
+
+    if (p->estado == Estado::TERMINATED){
+        std::cout << "El proceso ya termino.\n";
+        return;
+    }
+
+    p->estado = nuevoEstado;
+}
+
+Proceso* AdministradorPCB::buscarProceso(int PID){
+    for (auto& p : procesos){
+        if (p.PID == PID){
+            return &p;
+        }
+    }
+
+    return nullptr;
+}
