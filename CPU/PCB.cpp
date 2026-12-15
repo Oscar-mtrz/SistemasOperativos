@@ -47,3 +47,15 @@ int AdministradorPCB::crearProceso(
 
     return nuevo.PID;
 }
+
+bool AdministradorPCB::existeProcesoActivo(std::string nombre){
+    for (const auto& p : procesos){
+        if (p.nombre == nombre &&
+            p.estado != Estado::TERMINATED){
+
+            return true;
+        }
+    }
+
+    return false;
+}
