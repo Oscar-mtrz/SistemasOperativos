@@ -1,0 +1,7 @@
+{
+    "name": "word.app",
+    "requiredMemoryMB": 20,
+    "priority": 1,
+    "ticksRequired": 7,
+    "status": "NEW"
+}

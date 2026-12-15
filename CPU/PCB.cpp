@@ -5,6 +5,7 @@ AdministradorPCB::AdministradorPCB(){
     siguientePID = 2;
 
     Proceso systemd;
+
     systemd.PID = 1;
     systemd.PPID = 0;
     systemd.nombre = "systemd";

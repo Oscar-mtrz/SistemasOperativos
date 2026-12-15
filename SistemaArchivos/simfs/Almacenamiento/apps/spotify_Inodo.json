@@ -1,0 +1,19 @@
+{
+    "name": "spotify.app",
+    "path": "/apps/spotify.app",
+    "type": "APP",
+    "requiredMemoryMB": 10,
+    "requiredDiskMB": 50,
+    "priority": 4,
+    "ticksRequired": 6,
+    "createTick": 5,
+    "sizeBytes": 42,
+    "permissions": "rwx",
+    "inode": 103,
+    "blocks": [
+        7,
+        8
+    ],
+    "creationDate": "2026-12-15 10:17:41",
+    "lastAccessDate": "2026-12-15 10:17:41"
+}

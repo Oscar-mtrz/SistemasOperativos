@@ -13,7 +13,7 @@
 
    "requiredMemoryMB": 20,
    
-   "memoryAssignedBlocks": [0,1,2,...],
+   "memoryAssignedBlocks": [0,1,2],
 
    "status": "WAITING_MEMORY"
 }
