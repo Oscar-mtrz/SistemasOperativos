@@ -314,3 +314,15 @@ void ControladorMMU::ejecutarCicloMMU(const string& carpeta) {
 
     cout << "\n========== FIN DEL CICLO ==========\n";
 }
+
+int ControladorMMU::obtenerBloquesSwapLibres() const {
+    int libres = 0;
+
+    for (int bloque : bloquesSwap) {
+        if (bloque == -1) {
+            libres++;
+        }
+    }
+
+    return libres;
+}

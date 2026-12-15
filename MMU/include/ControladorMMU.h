@@ -40,6 +40,7 @@ public:
     void liberarProceso(int pid);
     void ejecutarCicloMMU(const std::string& carpeta);
     bool recuperarPagina(int pid, int numeroPagina);
+    int obtenerBloquesSwapLibres() const;
 };
 
 #endif

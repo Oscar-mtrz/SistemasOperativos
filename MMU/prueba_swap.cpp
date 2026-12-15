@@ -1,4 +1,3 @@
-
 #include "ControladorMMU.h"
 #include <iostream>
 using namespace std;
@@ -63,12 +62,35 @@ int main(){
         cout<<endl;
     }
 
+    cout<<"\n=== LIBERANDO PROCESO ===\n";
+
     mmu.liberarProceso(201);
-    if(gestor.buscarTabla(201)==nullptr){
-    cout<<"Proceso eliminado correctamente.\n";
-}else{
-    cout<<"Error al eliminar proceso.\n";
-}
+
+    // COMPROBAR ELIMINACION DE LA TABLA
+    if(gestor.buscarTabla(201)==nullptr)
+        cout<<"[OK] Tabla del proceso eliminada.\n";
+    else
+        cout<<"[ERROR] La tabla sigue existiendo.\n";
+
+    // COMPROBAR MARCOS LIBRES
+    cout<<"Marcos libres: "
+         <<memoria.obtenerMarcosLibres()
+        <<" de 16\n";
+
+    if(memoria.obtenerMarcosLibres()==16)
+        cout<<"[OK] Toda la RAM fue liberada.\n";
+    else
+        cout<<"[ERROR] Quedan marcos ocupados.\n";
+
+    // COMPROBAR BLOQUES SWAP LIBRES
+    cout<<"Bloques SWAP libres: "
+         <<mmu.obtenerBloquesSwapLibres()
+         <<" de 64\n";
+
+    if(mmu.obtenerBloquesSwapLibres()==64)
+         cout<<"[OK] Todo el espacio SWAP fue liberado.\n";
+    else
+        cout<<"[ERROR] Quedan bloques SWAP ocupados.\n";
 
     return 0;
 }
