@@ -1,5 +1,7 @@
 #include "PCB.h"
 #include <iostream>
+#include <fstream>
+#include <filesystem>
 
 AdministradorPCB::AdministradorPCB(){
     siguientePID = 2;
@@ -46,6 +48,31 @@ int AdministradorPCB::crearProceso(
     std::cout << "PID asignado: " << nuevo.PID << "\n";
 
     return nuevo.PID;
+}
+
+bool AdministradorPCB::solicitarMemoria(int PID, const std::string& carpeta){
+    Proceso* p = buscarProceso(PID);
+    if (p == nullptr) {
+        std::cout << "Proceso no encontrado.\n";
+        return false;
+    }
+    if (p->estado != Estado::NEW) {
+        std::cout << "El proceso no esta en estado NEW.\n";
+        return false;
+    }
+    std::filesystem::create_directories(carpeta);
+    std::ofstream archivo(carpeta + "/solicitudes.txt",
+                          std::ios::app);
+    if (!archivo.is_open()) {
+        std::cout << "No se pudo crear la solicitud.\n";
+        return false;
+    }
+    archivo << p->PID << " "
+            << estadoATexto(p->estado) << " "
+            << p->memoriaMB << "\n";
+    archivo.close();
+    std::cout << "Solicitud enviada a la MMU.\n";
+    return true;
 }
 
 bool AdministradorPCB::existeProcesoActivo(std::string nombre){

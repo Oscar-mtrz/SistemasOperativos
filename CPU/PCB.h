@@ -52,6 +52,7 @@ public:
     void cambiarEstado(int PID, Estado nuevoEstado);
 
     bool existeProcesoActivo(std::string nombre);
+    bool solicitarMemoria(int PID, const std::string& carpeta);
 };
 
 #endif
