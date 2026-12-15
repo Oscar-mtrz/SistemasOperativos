@@ -124,3 +124,28 @@ void AdministradorPCB::mostrarProcesos(){
 
     std::cout << "==============================\n";
 }
+
+bool AdministradorPCB::finalizarProceso(int PID){
+    if (PID == 1){
+        std::cout << "Error: no se puede finalizar systemd!\n";
+        return false;
+    }
+
+    Proceso* p = buscarProceso(PID);
+
+    if (p == nullptr){
+        std::cout << "Proceso no encontrado.\n";
+        return false;
+    }
+
+    if (p->estado == Estado::TERMINATED){
+        std::cout << "El proceso ya termino.\n";
+        return false;
+    }
+
+    p->estado = Estado::TERMINATED;
+
+    std::cout << "Proceso " << PID << " finalizado correctamente.\n";
+
+    return true;
+}
