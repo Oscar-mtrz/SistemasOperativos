@@ -53,6 +53,7 @@ public:
 
     bool existeProcesoActivo(std::string nombre);
     bool solicitarMemoria(int PID, const std::string& carpeta);
+    bool publicarProceso(int PID, const std::string& carpetaAsignacion, const std::string& carpetaEjecucion);
 };
 
 #endif

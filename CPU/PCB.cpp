@@ -2,6 +2,7 @@
 #include <iostream>
 #include <fstream>
 #include <filesystem>
+std::string estadoATexto(Estado estado);
 
 AdministradorPCB::AdministradorPCB(){
     siguientePID = 2;
@@ -173,6 +174,79 @@ bool AdministradorPCB::finalizarProceso(int PID){
     p->estado = Estado::TERMINATED;
 
     std::cout << "Proceso " << PID << " finalizado correctamente.\n";
+
+    return true;
+}
+
+bool AdministradorPCB::publicarProceso(
+    int PID,
+    const std::string& carpetaAsignacion,
+    const std::string& carpetaEjecucion
+){
+    Proceso* p = buscarProceso(PID);
+
+    if (p == nullptr){
+        std::cout << "Proceso no encontrado.\n";
+        return false;
+    }
+
+    if (p->estado != Estado::NEW){
+        std::cout << "El proceso no esta en estado NEW.\n";
+        return false;
+    }
+
+    namespace fs = std::filesystem;
+
+    fs::create_directories(carpetaAsignacion);
+    fs::create_directories(carpetaEjecucion);
+
+    // Nombre de los archivos segun el PID
+    fs::path archivoAsignacion =
+        fs::path(carpetaAsignacion) /
+        (std::to_string(PID) + ".txt");
+
+    fs::path archivoEjecucion =
+        fs::path(carpetaEjecucion) /
+        (std::to_string(PID) + ".json");
+
+    // Crear solicitud para la MMU
+    std::ofstream solicitud(archivoAsignacion);
+
+    if (!solicitud.is_open()){
+        std::cout << "No se pudo crear la solicitud.\n";
+        return false;
+    }
+
+    solicitud << p->PID << " "
+              << estadoATexto(p->estado) << " "
+              << p->memoriaMB << "\n";
+
+    solicitud.close();
+
+    // Crear informacion de ejecucion del proceso
+    std::ofstream ejecucion(archivoEjecucion);
+
+    if (!ejecucion.is_open()){
+        fs::remove(archivoAsignacion);
+        std::cout << "No se pudo crear el archivo de ejecucion.\n";
+        return false;
+    }
+
+    ejecucion << "{\n"
+              << "    \"pid\": " << p->PID << ",\n"
+              << "    \"name\": \"" << p->nombre << "\",\n"
+              << "    \"requiredMemoryMB\": " << p->memoriaMB << ",\n"
+              << "    \"priority\": " << p->prioridad << ",\n"
+              << "    \"ticksRemaining\": " << p->ticksRestantes << ",\n"
+              << "    \"status\": \""
+              << estadoATexto(p->estado) << "\"\n"
+              << "}\n";
+
+    ejecucion.close();
+
+    std::cout << "Proceso publicado correctamente.\n";
+    std::cout << "Solicitud: " << archivoAsignacion.string() << "\n";
+    std::cout << "Ejecucion: " << archivoEjecucion.string() << "\n";
 
     return true;
 }
