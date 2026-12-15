@@ -1,39 +1,110 @@
-#ifndef MEMORIA_PRINCIPAL_H
-#define MEMORIA_PRINCIPAL_H
+#include "MemoriaPrincipal.h"
+#include <iostream>
 
-#include "TiposMMU.h"
-#include <vector>
+using namespace std;
 
-struct Marco {
-    int numeroMarco;
-    int pidPropietario;
-    int paginaAsociada;
-    bool ocupado;
-};
+// CONSTRUCTOR
+MemoriaPrincipal::MemoriaPrincipal(int ramMB, int paginaMB) {
+    tamanioRAM = ramMB;
+    tamanioPagina = paginaMB;
 
-class MemoriaPrincipal {
-private:
-    int tamanioRAM;
-    int tamanioPagina;
-    int cantidadMarcos;
+    if (tamanioRAM <= 0 || tamanioPagina <= 0) {
+        cantidadMarcos = 0;
+    } else {
+        cantidadMarcos = tamanioRAM / tamanioPagina;
+    }
 
-    std::vector<Marco> marcos;
+    inicializarMemoria();
+}
 
-public:
-    // CONSTRUCTOR
-    MemoriaPrincipal(int ramMB = tamanio_ram_MB,
-                     int paginaMB = tamanio_pagina_MB);
+// INICIALIZAR MEMORIA
+void MemoriaPrincipal::inicializarMemoria() {
+    marcos.clear();
 
-    // INICIALIZAR
-    void inicializarMemoria();
+    for (int i = 0; i < cantidadMarcos; i++) {
+        Marco nuevoMarco;
 
-    // ASIGNAR Y LIBERAR
-    bool asignarMarcos(int pid, int numeroPagina, int& numeroMarco);
-    bool liberarMarcos(int pid, int numeroPagina);
+        nuevoMarco.numeroMarco = i;
+        nuevoMarco.pidPropietario = -1;
+        nuevoMarco.paginaAsociada = -1;
+        nuevoMarco.ocupado = false;
 
-    // CONSULTAS
-    int obtenerMarcosLibres() const;
-    void consultarMemoria() const;
-};
+        marcos.push_back(nuevoMarco);
+    }
+}
 
-#endif
+// ASIGNAR MARCO A UNA PAGINA
+bool MemoriaPrincipal::asignarMarcos(int pid, int numeroPagina, int& numeroMarco) {
+    if (pid < 0 || numeroPagina < 0) {
+        return false;
+    }
+
+    for (int i = 0; i < cantidadMarcos; i++) {
+        if (!marcos[i].ocupado) {
+            marcos[i].pidPropietario = pid;
+            marcos[i].paginaAsociada = numeroPagina;
+            marcos[i].ocupado = true;
+
+            numeroMarco = marcos[i].numeroMarco;
+
+            return true;
+        }
+    }
+
+    return false;
+}
+
+// LIBERAR MARCO
+bool MemoriaPrincipal::liberarMarcos(int pid, int numeroPagina) {
+    for (int i = 0; i < cantidadMarcos; i++) {
+        if (marcos[i].ocupado &&
+            marcos[i].pidPropietario == pid &&
+            marcos[i].paginaAsociada == numeroPagina) {
+
+            marcos[i].pidPropietario = -1;
+            marcos[i].paginaAsociada = -1;
+            marcos[i].ocupado = false;
+
+            return true;
+        }
+    }
+
+    return false;
+}
+
+// OBTENER CANTIDAD DE MARCOS LIBRES
+int MemoriaPrincipal::obtenerMarcosLibres() const {
+    int libres = 0;
+
+    for (const auto& marco : marcos) {
+        if (!marco.ocupado) {
+            libres++;
+        }
+    }
+
+    return libres;
+}
+
+// CONSULTAR ESTADO DE LA MEMORIA
+void MemoriaPrincipal::consultarMemoria() const {
+    cout << "\n====== MEMORIA PRINCIPAL ======\n";
+    cout << "RAM: " << tamanioRAM << " MB\n";
+    cout << "Tamano de pagina: " << tamanioPagina << " MB\n";
+    cout << "Total de marcos: " << cantidadMarcos << "\n";
+    cout << "Marcos libres: " << obtenerMarcosLibres() << "\n\n";
+
+    for (const auto& marco : marcos) {
+        cout << "Marco " << marco.numeroMarco << " | ";
+
+        if (marco.ocupado) {
+            cout << "Ocupado | PID: " << marco.pidPropietario
+                 << " | Pagina: " << marco.paginaAsociada;
+        } else {
+            cout << "Libre";
+        }
+
+        cout << "\n";
+    }
+
+    cout << "===============================\n";
+}

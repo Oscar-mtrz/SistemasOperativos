@@ -4,13 +4,16 @@
 #include "TablaPaginas.h"
 #include "ReemplazoFIFO.h"
 
-class AdministradorPaginas{
-    private:
+class AdministradorPaginas {
+private:
     GestorTablasPaginas& gestor;
     ReemplazoFIFO fifo;
 
-    public:
+public:
+    // CONSTRUCTOR
     AdministradorPaginas(GestorTablasPaginas& gestorTablas);
+
+    // ASIGNAR Y LIBERAR
     bool asignarMarco(int pid, int numeroPagina, int numeroMarco);
     bool enviarASwap(int pid, int numeroPagina, int bloqueSwap);
     bool recuperarDeSwap(int pid, int numeroPagina, int numeroMarco);
