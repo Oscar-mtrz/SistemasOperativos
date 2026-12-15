@@ -2,13 +2,14 @@
 
 // CONSTRUCTOR
 AdministradorPaginas::AdministradorPaginas(
-    GestorTablasPaginas& gestorTablas,
-    MemoriaPrincipal& memoriaPrincipal
-) : gestor(gestorTablas), memoria(memoriaPrincipal) {
+    GestorTablasPaginas& gestorTablas
+) : gestor(gestorTablas) {
 }
 
 // ASIGNAR MARCO
-bool AdministradorPaginas::asignarMarco(int pid, int numeroPagina) {
+bool AdministradorPaginas::asignarMarco(
+    int pid, int numeroPagina, int numeroMarco
+) {
     TablaPaginas* tabla = gestor.buscarTabla(pid);
 
     if (tabla == nullptr) {
@@ -20,15 +21,13 @@ bool AdministradorPaginas::asignarMarco(int pid, int numeroPagina) {
         return false;
     }
 
-    Pagina& pagina = tabla->paginas[numeroPagina];
-
-    if (pagina.ubicacion != ubicacionPagina::SIN_ASIGNAR) {
+    if (numeroMarco < 0) {
         return false;
     }
 
-    int numeroMarco;
+    Pagina& pagina = tabla->paginas[numeroPagina];
 
-    if (!memoria.asignarMarcos(pid, numeroPagina, numeroMarco)) {
+    if (pagina.ubicacion != ubicacionPagina::SIN_ASIGNAR) {
         return false;
     }
 
@@ -39,6 +38,7 @@ bool AdministradorPaginas::asignarMarco(int pid, int numeroPagina) {
 }
 
 // ENVIAR PAGINA A SWAP
+
 bool AdministradorPaginas::enviarASwap(
     int pid, int numeroPagina, int bloqueSwap
 ) {
@@ -59,11 +59,8 @@ bool AdministradorPaginas::enviarASwap(
 
     Pagina& pagina = tabla->paginas[numeroPagina];
 
-    if (pagina.ubicacion != ubicacionPagina::RAM) {
-        return false;
-    }
-
-    if (!memoria.liberarMarcos(pid, numeroPagina)) {
+    if (pagina.ubicacion != ubicacionPagina::RAM ||
+        pagina.numeroMarco < 0) {
         return false;
     }
 
@@ -75,7 +72,9 @@ bool AdministradorPaginas::enviarASwap(
 }
 
 // RECUPERAR PAGINA DE SWAP
-bool AdministradorPaginas::recuperarDeSwap(int pid, int numeroPagina) {
+bool AdministradorPaginas::recuperarDeSwap(
+    int pid, int numeroPagina, int numeroMarco
+) {
     TablaPaginas* tabla = gestor.buscarTabla(pid);
 
     if (tabla == nullptr) {
@@ -87,15 +86,13 @@ bool AdministradorPaginas::recuperarDeSwap(int pid, int numeroPagina) {
         return false;
     }
 
-    Pagina& pagina = tabla->paginas[numeroPagina];
-
-    if (pagina.ubicacion != ubicacionPagina::SWAP) {
+    if (numeroMarco < 0) {
         return false;
     }
 
-    int numeroMarco;
+    Pagina& pagina = tabla->paginas[numeroPagina];
 
-    if (!memoria.asignarMarcos(pid, numeroPagina, numeroMarco)) {
+    if (pagina.ubicacion != ubicacionPagina::SWAP) {
         return false;
     }
 
@@ -120,12 +117,6 @@ bool AdministradorPaginas::liberarPagina(int pid, int numeroPagina) {
     }
 
     Pagina& pagina = tabla->paginas[numeroPagina];
-
-    if (pagina.ubicacion == ubicacionPagina::RAM) {
-        if (!memoria.liberarMarcos(pid, numeroPagina)) {
-            return false;
-        }
-    }
 
     pagina.numeroMarco = -1;
     pagina.bloqueSwap = -1;
