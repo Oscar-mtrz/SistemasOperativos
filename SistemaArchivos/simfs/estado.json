@@ -1,0 +1,620 @@
+{
+    "inodos": [
+        {
+            "usado": true,
+            "numero": 101,
+            "nombre": "chrome.app",
+            "ruta": "/apps/chrome.app",
+            "tipo": "APP",
+            "memoriaMB": 20,
+            "discoMB": 150,
+            "prioridad": 3,
+            "ticks": 12,
+            "tickCreacion": 0,
+            "tamanoBytes": 80,
+            "permisos": "rwx",
+            "bloques": [
+                0,
+                1,
+                2,
+                3
+            ],
+            "fechaCreacion": "2026-12-15 10:17:41",
+            "ultimoAcceso": "2026-12-15 10:17:41"
+        },
+        {
+            "usado": true,
+            "numero": 102,
+            "nombre": "firefox.app",
+            "ruta": "/apps/firefox.app",
+            "tipo": "APP",
+            "memoriaMB": 25,
+            "discoMB": 120,
+            "prioridad": 2,
+            "ticks": 10,
+            "tickCreacion": 3,
+            "tamanoBytes": 63,
+            "permisos": "rwx",
+            "bloques": [
+                4,
+                5,
+                6
+            ],
+            "fechaCreacion": "2026-12-15 10:17:41",
+            "ultimoAcceso": "2026-12-15 10:17:41"
+        },
+        {
+            "usado": true,
+            "numero": 103,
+            "nombre": "spotify.app",
+            "ruta": "/apps/spotify.app",
+            "tipo": "APP",
+            "memoriaMB": 10,
+            "discoMB": 50,
+            "prioridad": 4,
+            "ticks": 6,
+            "tickCreacion": 5,
+            "tamanoBytes": 42,
+            "permisos": "rwx",
+            "bloques": [
+                7,
+                8
+            ],
+            "fechaCreacion": "2026-12-15 10:17:41",
+            "ultimoAcceso": "2026-12-15 10:17:41"
+        },
+        {
+            "usado": true,
+            "numero": 104,
+            "nombre": "discord.app",
+            "ruta": "/apps/discord.app",
+            "tipo": "APP",
+            "memoriaMB": 15,
+            "discoMB": 70,
+            "prioridad": 5,
+            "ticks": 8,
+            "tickCreacion": 10,
+            "tamanoBytes": 42,
+            "permisos": "rwx",
+            "bloques": [
+                9,
+                10
+            ],
+            "fechaCreacion": "2026-12-15 10:17:41",
+            "ultimoAcceso": "2026-12-15 10:17:41"
+        },
+        {
+            "usado": true,
+            "numero": 105,
+            "nombre": "word.app",
+            "ruta": "/apps/word.app",
+            "tipo": "APP",
+            "memoriaMB": 20,
+            "discoMB": 50,
+            "prioridad": 1,
+            "ticks": 7,
+            "tickCreacion": 0,
+            "tamanoBytes": 36,
+            "permisos": "rwx",
+            "bloques": [
+                11,
+                12
+            ],
+            "fechaCreacion": "2026-12-15 10:17:41",
+            "ultimoAcceso": "2026-12-15 10:17:41"
+        },
+        {
+            "usado": false,
+            "numero": 0,
+            "nombre": "",
+            "ruta": "",
+            "tipo": "ARCHIVO",
+            "memoriaMB": 0,
+            "discoMB": 0,
+            "prioridad": 0,
+            "ticks": 0,
+            "tickCreacion": 0,
+            "tamanoBytes": 0,
+            "permisos": "rwx",
+            "bloques": [],
+            "fechaCreacion": "",
+            "ultimoAcceso": ""
+        },
+        {
+            "usado": false,
+            "numero": 0,
+            "nombre": "",
+            "ruta": "",
+            "tipo": "ARCHIVO",
+            "memoriaMB": 0,
+            "discoMB": 0,
+            "prioridad": 0,
+            "ticks": 0,
+            "tickCreacion": 0,
+            "tamanoBytes": 0,
+            "permisos": "rwx",
+            "bloques": [],
+            "fechaCreacion": "",
+            "ultimoAcceso": ""
+        },
+        {
+            "usado": false,
+            "numero": 0,
+            "nombre": "",
+            "ruta": "",
+            "tipo": "ARCHIVO",
+            "memoriaMB": 0,
+            "discoMB": 0,
+            "prioridad": 0,
+            "ticks": 0,
+            "tickCreacion": 0,
+            "tamanoBytes": 0,
+            "permisos": "rwx",
+            "bloques": [],
+            "fechaCreacion": "",
+            "ultimoAcceso": ""
+        },
+        {
+            "usado": false,
+            "numero": 0,
+            "nombre": "",
+            "ruta": "",
+            "tipo": "ARCHIVO",
+            "memoriaMB": 0,
+            "discoMB": 0,
+            "prioridad": 0,
+            "ticks": 0,
+            "tickCreacion": 0,
+            "tamanoBytes": 0,
+            "permisos": "rwx",
+            "bloques": [],
+            "fechaCreacion": "",
+            "ultimoAcceso": ""
+        },
+        {
+            "usado": false,
+            "numero": 0,
+            "nombre": "",
+            "ruta": "",
+            "tipo": "ARCHIVO",
+            "memoriaMB": 0,
+            "discoMB": 0,
+            "prioridad": 0,
+            "ticks": 0,
+            "tickCreacion": 0,
+            "tamanoBytes": 0,
+            "permisos": "rwx",
+            "bloques": [],
+            "fechaCreacion": "",
+            "ultimoAcceso": ""
+        },
+        {
+            "usado": false,
+            "numero": 0,
+            "nombre": "",
+            "ruta": "",
+            "tipo": "ARCHIVO",
+            "memoriaMB": 0,
+            "discoMB": 0,
+            "prioridad": 0,
+            "ticks": 0,
+            "tickCreacion": 0,
+            "tamanoBytes": 0,
+            "permisos": "rwx",
+            "bloques": [],
+            "fechaCreacion": "",
+            "ultimoAcceso": ""
+        },
+        {
+            "usado": false,
+            "numero": 0,
+            "nombre": "",
+            "ruta": "",
+            "tipo": "ARCHIVO",
+            "memoriaMB": 0,
+            "discoMB": 0,
+            "prioridad": 0,
+            "ticks": 0,
+            "tickCreacion": 0,
+            "tamanoBytes": 0,
+            "permisos": "rwx",
+            "bloques": [],
+            "fechaCreacion": "",
+            "ultimoAcceso": ""
+        },
+        {
+            "usado": false,
+            "numero": 0,
+            "nombre": "",
+            "ruta": "",
+            "tipo": "ARCHIVO",
+            "memoriaMB": 0,
+            "discoMB": 0,
+            "prioridad": 0,
+            "ticks": 0,
+            "tickCreacion": 0,
+            "tamanoBytes": 0,
+            "permisos": "rwx",
+            "bloques": [],
+            "fechaCreacion": "",
+            "ultimoAcceso": ""
+        },
+        {
+            "usado": false,
+            "numero": 0,
+            "nombre": "",
+            "ruta": "",
+            "tipo": "ARCHIVO",
+            "memoriaMB": 0,
+            "discoMB": 0,
+            "prioridad": 0,
+            "ticks": 0,
+            "tickCreacion": 0,
+            "tamanoBytes": 0,
+            "permisos": "rwx",
+            "bloques": [],
+            "fechaCreacion": "",
+            "ultimoAcceso": ""
+        },
+        {
+            "usado": false,
+            "numero": 0,
+            "nombre": "",
+            "ruta": "",
+            "tipo": "ARCHIVO",
+            "memoriaMB": 0,
+            "discoMB": 0,
+            "prioridad": 0,
+            "ticks": 0,
+            "tickCreacion": 0,
+            "tamanoBytes": 0,
+            "permisos": "rwx",
+            "bloques": [],
+            "fechaCreacion": "",
+            "ultimoAcceso": ""
+        },
+        {
+            "usado": false,
+            "numero": 0,
+            "nombre": "",
+            "ruta": "",
+            "tipo": "ARCHIVO",
+            "memoriaMB": 0,
+            "discoMB": 0,
+            "prioridad": 0,
+            "ticks": 0,
+            "tickCreacion": 0,
+            "tamanoBytes": 0,
+            "permisos": "rwx",
+            "bloques": [],
+            "fechaCreacion": "",
+            "ultimoAcceso": ""
+        },
+        {
+            "usado": false,
+            "numero": 0,
+            "nombre": "",
+            "ruta": "",
+            "tipo": "ARCHIVO",
+            "memoriaMB": 0,
+            "discoMB": 0,
+            "prioridad": 0,
+            "ticks": 0,
+            "tickCreacion": 0,
+            "tamanoBytes": 0,
+            "permisos": "rwx",
+            "bloques": [],
+            "fechaCreacion": "",
+            "ultimoAcceso": ""
+        },
+        {
+            "usado": false,
+            "numero": 0,
+            "nombre": "",
+            "ruta": "",
+            "tipo": "ARCHIVO",
+            "memoriaMB": 0,
+            "discoMB": 0,
+            "prioridad": 0,
+            "ticks": 0,
+            "tickCreacion": 0,
+            "tamanoBytes": 0,
+            "permisos": "rwx",
+            "bloques": [],
+            "fechaCreacion": "",
+            "ultimoAcceso": ""
+        },
+        {
+            "usado": false,
+            "numero": 0,
+            "nombre": "",
+            "ruta": "",
+            "tipo": "ARCHIVO",
+            "memoriaMB": 0,
+            "discoMB": 0,
+            "prioridad": 0,
+            "ticks": 0,
+            "tickCreacion": 0,
+            "tamanoBytes": 0,
+            "permisos": "rwx",
+            "bloques": [],
+            "fechaCreacion": "",
+            "ultimoAcceso": ""
+        },
+        {
+            "usado": false,
+            "numero": 0,
+            "nombre": "",
+            "ruta": "",
+            "tipo": "ARCHIVO",
+            "memoriaMB": 0,
+            "discoMB": 0,
+            "prioridad": 0,
+            "ticks": 0,
+            "tickCreacion": 0,
+            "tamanoBytes": 0,
+            "permisos": "rwx",
+            "bloques": [],
+            "fechaCreacion": "",
+            "ultimoAcceso": ""
+        }
+    ],
+    "bloques": [
+        {
+            "usado": true,
+            "datos": "chrome.app parte 1/4"
+        },
+        {
+            "usado": true,
+            "datos": "chrome.app parte 2/4"
+        },
+        {
+            "usado": true,
+            "datos": "chrome.app parte 3/4"
+        },
+        {
+            "usado": true,
+            "datos": "chrome.app parte 4/4"
+        },
+        {
+            "usado": true,
+            "datos": "firefox.app parte 1/3"
+        },
+        {
+            "usado": true,
+            "datos": "firefox.app parte 2/3"
+        },
+        {
+            "usado": true,
+            "datos": "firefox.app parte 3/3"
+        },
+        {
+            "usado": true,
+            "datos": "spotify.app parte 1/2"
+        },
+        {
+            "usado": true,
+            "datos": "spotify.app parte 2/2"
+        },
+        {
+            "usado": true,
+            "datos": "discord.app parte 1/2"
+        },
+        {
+            "usado": true,
+            "datos": "discord.app parte 2/2"
+        },
+        {
+            "usado": true,
+            "datos": "word.app parte 1/2"
+        },
+        {
+            "usado": true,
+            "datos": "word.app parte 2/2"
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        },
+        {
+            "usado": false,
+            "datos": ""
+        }
+    ]
+}

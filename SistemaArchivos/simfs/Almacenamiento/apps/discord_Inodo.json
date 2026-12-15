@@ -1,0 +1,19 @@
+{
+    "name": "discord.app",
+    "path": "/apps/discord.app",
+    "type": "APP",
+    "requiredMemoryMB": 15,
+    "requiredDiskMB": 70,
+    "priority": 5,
+    "ticksRequired": 8,
+    "createTick": 10,
+    "sizeBytes": 42,
+    "permissions": "rwx",
+    "inode": 104,
+    "blocks": [
+        9,
+        10
+    ],
+    "creationDate": "2026-12-15 10:17:41",
+    "lastAccessDate": "2026-12-15 10:17:41"
+}

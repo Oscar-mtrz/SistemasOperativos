@@ -1,0 +1,151 @@
+#include "PCB.h"
+#include <iostream>
+
+AdministradorPCB::AdministradorPCB(){
+    siguientePID = 2;
+
+    Proceso systemd;
+
+    systemd.PID = 1;
+    systemd.PPID = 0;
+    systemd.nombre = "systemd";
+    systemd.prioridad = 0;
+    systemd.memoriaMB = 1;
+    systemd.ticksRestantes = 0;
+    systemd.estado = Estado::RUNNING;
+
+    procesos.push_back(systemd);
+}
+
+int AdministradorPCB::crearProceso(
+    std::string nombre,
+    int memoria,
+    int ticks,
+    int prioridad
+){
+    if (existeProcesoActivo(nombre)){
+        std::cout << "El programa ya tiene un proceso activo!\n";
+        return -1;
+    }
+
+    Proceso nuevo;
+
+    nuevo.PID = siguientePID++;
+    nuevo.PPID = 1;
+
+    nuevo.nombre = nombre;
+    nuevo.memoriaMB = memoria;
+    nuevo.ticksRestantes = ticks;
+    nuevo.prioridad = prioridad;
+
+    nuevo.estado = Estado::NEW;
+
+    procesos.push_back(nuevo);
+
+    std::cout << "Proceso creado correctamente.\n";
+    std::cout << "PID asignado: " << nuevo.PID << "\n";
+
+    return nuevo.PID;
+}
+
+bool AdministradorPCB::existeProcesoActivo(std::string nombre){
+    for (const auto& p : procesos){
+        if (p.nombre == nombre &&
+            p.estado != Estado::TERMINATED){
+
+            return true;
+        }
+    }
+
+    return false;
+}
+
+void AdministradorPCB::cambiarEstado(
+    int PID,
+    Estado nuevoEstado
+){
+    Proceso* p = buscarProceso(PID);
+
+    if (p == nullptr){
+        std::cout << "PID no encontrado!\n";
+        return;
+    }
+
+    if (p->estado == Estado::TERMINATED){
+        std::cout << "El proceso ya termino.\n";
+        return;
+    }
+
+    p->estado = nuevoEstado;
+}
+
+Proceso* AdministradorPCB::buscarProceso(int PID){
+    for (auto& p : procesos){
+        if (p.PID == PID){
+            return &p;
+        }
+    }
+
+    return nullptr;
+}
+
+std::string estadoATexto(Estado estado){
+    switch (estado){
+        case Estado::NEW:
+            return "New";
+        case Estado::READY:
+            return "Ready";
+        case Estado::RUNNING:
+            return "Running";
+        case Estado::WAITING:
+            return "Waiting";
+        case Estado::TERMINATED:
+            return "Terminated";
+        default:
+            return "Unknown";
+    }
+}
+
+void AdministradorPCB::mostrarProcesos(){
+    std::cout << "\n";
+    std::cout << "========== PROCESOS ==========\n";
+    std::cout << "PID\tPPID\tNOMBRE\tPRIORIDAD\tTICKS\tSTATUS\n";
+
+    for (const auto& p : procesos){
+        std::cout
+            << p.PID << "\t"
+            << p.PPID << "\t"
+            << p.nombre << "\t"
+            << p.prioridad << "\t\t"
+            << p.ticksRestantes << "\t"
+            << estadoATexto(p.estado)
+            << "\n";
+    }
+
+    std::cout << "==============================\n";
+}
+
+bool AdministradorPCB::finalizarProceso(int PID){
+    if (PID == 1){
+        std::cout << "Error: no se puede finalizar systemd!\n";
+        return false;
+    }
+
+    Proceso* p = buscarProceso(PID);
+
+    if (p == nullptr){
+        std::cout << "Proceso no encontrado.\n";
+        return false;
+    }
+
+    if (p->estado == Estado::TERMINATED){
+        std::cout << "El proceso ya termino.\n";
+        return false;
+    }
+
+    p->estado = Estado::TERMINATED;
+
+    std::cout << "Proceso " << PID << " finalizado correctamente.\n";
+
+    return true;
+}
