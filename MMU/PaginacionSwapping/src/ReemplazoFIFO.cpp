@@ -71,3 +71,11 @@ void ReemplazoFIFO::mostrarCola(){
         auxiliar.pop();
     }
 }
+
+bool ReemplazoFIFO::consultarVictima(ReferenciaPagina& victima){
+    if(cola.empty()){
+        return false;
+    }
+    victima = cola.front();
+    return true;
+}

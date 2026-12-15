@@ -17,6 +17,7 @@ class ReemplazoFIFO{
     bool eliminarPagina(int pid, int numeroPagina);
     bool estaEnCola(int pid, int numeroPagina);
     void mostrarCola();
+    bool consultarVictima(ReferenciaPagina& victima);
 };
 
 #endif

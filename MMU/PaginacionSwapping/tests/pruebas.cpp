@@ -1,47 +1,30 @@
 #include "TablaPaginas.h"
 #include "ReemplazoFIFO.h"
 #include <iostream>
+#include "AdministradorPaginas.h"
 using namespace std;
 
 int main(){
+    cout << "\n========== INTEGRACION FIFO Y ADMINISTRADOR ==========\n";
     GestorTablasPaginas gestor;
-    cout << "=== PRUEBAS DE TABLAS DE PAGINAS ===\n";
-    cout << "\n1. Creando proceso PID 101...\n";
-    if (gestor.crearTabla(101, 150)) {
-        cout << "Tabla creada correctamente.\n";
-    }
-    cout << "\n2. Consultando tabla...\n";
-    gestor.mostrarTabla(101);
-    cout << "\n3. Intentando duplicar PID...\n";
-    if (!gestor.crearTabla(101, 100)) {
-        cout << "Correctamente: no se permitio duplicar PID.\n";
-    }
-    cout << "\n4. Eliminando proceso...\n";
-    if (gestor.eliminarTabla(101)) {
-        cout << "Tabla eliminada correctamente.\n";
-    }
-    cout << "\n5. Buscando proceso eliminado...\n";
-    if (gestor.buscarTabla(101) == nullptr) {
-        cout << "Correctamente: el proceso ya no existe.\n";
-    }
-
-    cout << "\n========== PRUEBA FIFO ==========\n";
-    ReemplazoFIFO fifo;
-    fifo.registrarEntrada(101, 0);
-    fifo.registrarEntrada(101, 1);
-    fifo.registrarEntrada(102, 0);
-    fifo.registrarEntrada(103, 0);
-    fifo.mostrarCola();
-    cout << "\nIntentando registrar pagina duplicada:\n";
-    if (!fifo.registrarEntrada(101, 0)) {
-        cout << "No se permitio el registro duplicado.\n";
-    }
+    gestor.crearTabla(201, 192);
+    AdministradorPaginas administrador(gestor);
+    administrador.asignarMarco(201, 0, 0);
+    administrador.asignarMarco(201, 1, 1);
+    administrador.asignarMarco(201, 2, 2);
+    cout << "\nCola FIFO inicial:\n";
+    administrador.mostrarFIFO();
     ReferenciaPagina victima;
-    if (fifo.obtenerVictima(victima)) {
-        cout << "\nPagina seleccionada para reemplazo:\n";
-        cout << "PID: " << victima.pid<< " | Pagina: " << victima.numeroPagina << "\n";
+    if(administrador.consultarVictimaFIFO(victima)){
+        cout << "\nProxima pagina para reemplazo:\n";
+        cout << "PID: " << victima.pid << " | Pagina: " << victima.numeroPagina << "\n";
     }
-    cout << "\nCola despues del reemplazo:\n";
-    fifo.mostrarCola();
+    administrador.enviarASwap(201, 0, 10);
+    cout << "\nCola FIFO despues del intercambio:\n";
+    administrador.mostrarFIFO();
+    administrador.recuperarDeSwap(201, 0, 3);
+    cout << "\nCola FIFO despues de recuperar la pagina:\n";
+    administrador.mostrarFIFO();
+    gestor.mostrarTabla(201);
     return 0;
 }
