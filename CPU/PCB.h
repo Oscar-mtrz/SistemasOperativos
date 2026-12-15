@@ -28,4 +28,30 @@ struct Proceso {
     Estado estado;
 };
 
+class AdministradorPCB {
+private:
+    std::vector<Proceso> procesos;
+    int siguientePID;
+
+public:
+    AdministradorPCB();
+
+    int crearProceso(
+        std::string nombre,
+        int memoria,
+        int ticks,
+        int prioridad
+    );
+
+    void mostrarProcesos();
+
+    bool finalizarProceso(int PID);
+
+    Proceso* buscarProceso(int PID);
+
+    void cambiarEstado(int PID, Estado nuevoEstado);
+
+    bool existeProcesoActivo(std::string nombre);
+};
+
 #endif
