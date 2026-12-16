@@ -25,10 +25,42 @@ class CoordinadorSistema{
 
     public:
     CoordinadorSistema();
+    bool importarSolicitudesFS();
 };
 
 CoordinadorSistema::CoordinadorSistema():cpu(pcb, planificador), administrador(gestor), mmu(gestor, administrador, memoria){
     cout << "====================================\n";
     cout << " SISTEMA OPERATIVO INICIALIZADO\n";
     cout << "====================================\n";
+}
+
+bool CoordinadorSistema::importarSolicitudesFS(){
+    string carpetaEntrada = "SistemaArchivos/simfs/Ejecucion";
+    string carpetaAsignacion = "CPU/simfs/Asignacion";
+    string carpetaEjecucion = "CPU/simfs/Ejecucion";
+    if(!fs::exists(carpetaEntrada)){
+        cout << "No existe la carpeta de solicitudes del Sistema de Archivos.\n";
+        return false;
+    }
+    bool seImporto = false;
+    for(const auto& archivo : fs::directory_iterator(carpetaEntrada)){
+        if(archivo.path().extension() == ".json"){
+            cout << "\nImportando: " << archivo.path().filename().string() << "\n";
+            bool resultado = pcb.importarYPublicar(
+                archivo.path().string(),
+                carpetaAsignacion,
+                carpetaEjecucion
+            );
+            if(resultado){
+                cout << "Proceso importado correctamente.\n";
+                seImporto = true;
+            }else{
+                cout << "No se pudo importar el proceso.\n";
+            }
+        }
+    }
+    if(!seImporto){
+        cout << "\nNo se encontraron solicitudes nuevas.\n";
+    }
+    return seImporto;
 }
