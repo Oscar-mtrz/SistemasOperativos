@@ -28,6 +28,7 @@ class CoordinadorSistema{
     bool importarSolicitudesFS();
     void procesarSolicitudesMMU();
     void actualizarColaFIFO();
+    void ejecutarProcesosCPU();
 };
 
 CoordinadorSistema::CoordinadorSistema():cpu(pcb, planificador), administrador(gestor), mmu(gestor, administrador, memoria){
@@ -77,3 +78,50 @@ void CoordinadorSistema::procesarSolicitudesMMU(){
     cout << "\nMarcos libres: " << memoria.obtenerMarcosLibres() << "\n";
 }
 
+void CoordinadorSistema::actualizarColaFIFO(){
+    cout << "\n====================================\n";
+    cout << " ACTUALIZANDO COLA FIFO\n";
+    cout << "====================================\n";
+    const auto& listaProcesos = pcb.obtenerProcesos();
+    for(const Proceso& proceso : listaProcesos){
+        string rutaJSON = "CPU/simfs/Ejecucion/"+ to_string(proceso.PID) + ".json";
+        if (!fs::exists(rutaJSON))
+            continue;
+        ifstream archivo(rutaJSON);
+        if (!archivo.is_open())
+            continue;
+        json datos;
+        try{
+            archivo >> datos;
+        }
+        catch(const json::parse_error&){
+            cout << "Error al leer el JSON del PID " << proceso.PID << "\n";
+            continue;
+        }
+        archivo.close();
+        if (!datos.contains("status"))
+            continue;
+        string estadoMMU = datos["status"];
+        if (estadoMMU == "Ready"){
+            pcb.cambiarEstado(proceso.PID, Estado::READY);
+            if(!planificador.contiene(proceso.PID)){
+                planificador.encolar(proceso.PID);
+                cout << "PID " << proceso.PID << " (" << proceso.nombre << ") agregado a FIFO.\n";
+            }
+        }
+    }
+    cout << "\nCola FIFO actual:\n";
+    planificador.mostrarCola();
+}
+
+void CoordinadorSistema::ejecutarProcesosCPU()
+{
+    cout << "\n====================================\n";
+    cout << " INICIANDO EJECUCION DE CPU\n";
+    cout << "====================================\n";
+
+    cpu.ejecutarCiclo();
+
+    cout << "\nEstado final de la CPU:\n";
+    cpu.mostrarEstado();
+}
