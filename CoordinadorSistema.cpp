@@ -114,14 +114,59 @@ void CoordinadorSistema::actualizarColaFIFO(){
     planificador.mostrarCola();
 }
 
-void CoordinadorSistema::ejecutarProcesosCPU()
-{
+void CoordinadorSistema::ejecutarProcesosCPU(){
     cout << "\n====================================\n";
     cout << " INICIANDO EJECUCION DE CPU\n";
     cout << "====================================\n";
 
-    cpu.ejecutarCiclo();
+    while (cpu.hayProcesosPendientes()){
+        cpu.ejecutarTick();
+        const auto& lista = pcb.obtenerProcesos();
+        for (const Proceso& proceso : lista){
+            string ruta = "CPU/simfs/Ejecucion/"
+                        + to_string(proceso.PID) + ".json";
+            if (!fs::exists(ruta))
+                continue;
+            ifstream entrada(ruta);
+            if (!entrada.is_open())
+                continue;
+            json datos;
+            try{
+                entrada >> datos;
+            }
+            catch(...){
+                entrada.close();
+                continue;
+            }
+            entrada.close();
+            datos["ticksRemaining"] = proceso.ticksRestantes;
+            switch (proceso.estado){
+                case Estado::READY:
+                    datos["status"] = "Ready";
+                    break;
 
-    cout << "\nEstado final de la CPU:\n";
+                case Estado::RUNNING:
+                    datos["status"] = "Running";
+                    break;
+
+                case Estado::TERMINATED:
+                    datos["status"] = "Terminated";
+                    break;
+
+                case Estado::WAITING:
+                    datos["status"] = "Waiting";
+                    break;
+
+                default:
+                    datos["status"] = "New";
+                    break;
+            }
+            ofstream salida(ruta);
+            if (salida.is_open())
+                salida << datos.dump(4);
+        }
+        mmu.verificarEstadoProcesos("CPU/simfs/Ejecucion");
+    }
     cpu.mostrarEstado();
+    cout << "\nEjecucion de CPU finalizada.\n";
 }
