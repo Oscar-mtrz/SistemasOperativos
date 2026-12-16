@@ -1,0 +1,8 @@
+{
+    "name": "firefox.app",
+    "pid": 3,
+    "priority": 2,
+    "requiredMemoryMB": 25,
+    "status": "Terminated",
+    "ticksRemaining": 0
+}

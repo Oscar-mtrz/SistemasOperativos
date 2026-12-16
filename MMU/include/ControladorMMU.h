@@ -72,6 +72,7 @@ public:
 
     bool recuperarPagina(int pid, int numeroPagina);
     int obtenerBloquesSwapLibres() const;
+    void mostrarEstadoSwap() const;
 };
 
 #endif

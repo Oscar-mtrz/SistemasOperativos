@@ -1,0 +1,8 @@
+{
+    "name": "spotify.app",
+    "pid": 4,
+    "priority": 4,
+    "requiredMemoryMB": 10,
+    "status": "Terminated",
+    "ticksRemaining": 0
+}

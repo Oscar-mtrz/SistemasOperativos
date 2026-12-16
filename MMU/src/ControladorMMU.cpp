@@ -210,6 +210,21 @@ int ControladorMMU::obtenerBloquesSwapLibres() const {
  
     return libres;
 }
+
+void ControladorMMU::mostrarEstadoSwap() const {
+    int total = total_bloques_swap;
+    int libres = obtenerBloquesSwapLibres();
+    int ocupados = total - libres;
+
+    double porcentaje = (static_cast<double>(ocupados) / total) * 100.0;
+
+    cout << "\n========== ESTADO DE SWAP ==========\n";
+    cout << "Capacidad total: " << total << " MB\n";
+    cout << "Bloques ocupados: " << ocupados << "\n";
+    cout << "Bloques libres: " << libres << "\n";
+    cout << "Porcentaje de ocupacion: " << porcentaje << "%\n";
+    cout << "====================================\n";
+}
  
 // ======================================================================
 //  Asignacion de memoria
@@ -605,3 +620,4 @@ void ControladorMMU::ejecutarCicloMMU(
  
     cout << "\n========== FIN DEL CICLO ==========\n";
 }
+

@@ -75,6 +75,7 @@ void CoordinadorSistema::procesarSolicitudesMMU(){
     mmu.ejecutarCicloMMU("CPU/simfs/Asignacion","CPU/simfs/Ejecucion");
     cout << "\nEstado actual de la memoria RAM:\n";
     memoria.consultarMemoria();
+    mmu.mostrarEstadoSwap();
     cout << "\nMarcos libres: " << memoria.obtenerMarcosLibres() << "\n";
 }
 
@@ -169,6 +170,15 @@ void CoordinadorSistema::ejecutarProcesosCPU(){
     }
     cpu.mostrarEstado();
     cout << "\nEjecucion de CPU finalizada.\n";
+    cout << "\n====================================\n";
+    cout << " ESTADO DE RAM DESPUES DE EJECUTAR\n";
+    cout << "====================================\n";
+
+    memoria.consultarMemoria();
+
+    cout << "\nMarcos libres despues de finalizar: "
+     << memoria.obtenerMarcosLibres() << "\n";
+     mmu.mostrarEstadoSwap();
 }
 
 int main(){

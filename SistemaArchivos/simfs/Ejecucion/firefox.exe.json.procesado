@@ -1,0 +1,7 @@
+{
+    "name": "firefox.app",
+    "requiredMemoryMB": 25,
+    "priority": 2,
+    "ticksRequired": 10,
+    "status": "NEW"
+}

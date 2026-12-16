@@ -1,7 +1,7 @@
 {
-    "name": "word.app",
+    "name": "chrome.app",
     "pid": 2,
-    "priority": 1,
+    "priority": 3,
     "requiredMemoryMB": 20,
     "status": "Terminated",
     "ticksRemaining": 0

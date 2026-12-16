@@ -1,0 +1,7 @@
+{
+    "name": "spotify.app",
+    "requiredMemoryMB": 10,
+    "priority": 4,
+    "ticksRequired": 6,
+    "status": "NEW"
+}
