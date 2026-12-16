@@ -1,0 +1,8 @@
+{
+    "name": "word.app",
+    "pid": 5,
+    "priority": 1,
+    "requiredMemoryMB": 20,
+    "status": "Terminated",
+    "ticksRemaining": 0
+}
