@@ -170,3 +170,23 @@ void CoordinadorSistema::ejecutarProcesosCPU(){
     cpu.mostrarEstado();
     cout << "\nEjecucion de CPU finalizada.\n";
 }
+
+int main(){
+    CoordinadorSistema sistema;
+    cout << "\n=== ETAPA 1: SISTEMA DE ARCHIVOS -> PCB ===\n";
+    bool importado = sistema.importarSolicitudesFS();
+    if(!importado){
+        cout << "\nNo hay procesos nuevos para ejecutar.\n";
+        return 0;
+    }
+    cout << "\n=== ETAPA 2: PCB -> MMU ===\n";
+    sistema.procesarSolicitudesMMU();
+    cout << "\n=== ETAPA 3: MMU -> FIFO ===\n";
+    sistema.actualizarColaFIFO();
+    cout << "\n=== ETAPA 4: FIFO -> CPU ===\n";
+    sistema.ejecutarProcesosCPU();
+    cout << "\n====================================\n";
+    cout << " SISTEMA OPERATIVO FINALIZADO\n";
+    cout << "====================================\n";
+    return 0;
+}
