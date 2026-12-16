@@ -298,3 +298,7 @@ bool AdministradorPCB::importarYPublicar(const std::string& archivoEntrada, cons
         return false;
     }
 }
+
+const std::vector<Proceso>& AdministradorPCB::obtenerProcesos() const{
+    return procesos;
+}

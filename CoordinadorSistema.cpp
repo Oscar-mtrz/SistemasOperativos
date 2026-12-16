@@ -27,6 +27,7 @@ class CoordinadorSistema{
     CoordinadorSistema();
     bool importarSolicitudesFS();
     void procesarSolicitudesMMU();
+    void actualizarColaFIFO();
 };
 
 CoordinadorSistema::CoordinadorSistema():cpu(pcb, planificador), administrador(gestor), mmu(gestor, administrador, memoria){
@@ -75,3 +76,4 @@ void CoordinadorSistema::procesarSolicitudesMMU(){
     memoria.consultarMemoria();
     cout << "\nMarcos libres: " << memoria.obtenerMarcosLibres() << "\n";
 }
+

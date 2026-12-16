@@ -55,6 +55,7 @@ public:
     bool solicitarMemoria(int PID, const std::string& carpeta);
     bool publicarProceso(int PID, const std::string& carpetaAsignacion, const std::string& carpetaEjecucion);
     bool importarYPublicar(const std::string& archivoEntrada, const std::string& carpetaAsignacion, const std::string& carpetaEjecucion);
+    const std::vector<Proceso>& obtenerProcesos() const;
 };
 
 #endif
