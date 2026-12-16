@@ -26,6 +26,7 @@ class CoordinadorSistema{
     public:
     CoordinadorSistema();
     bool importarSolicitudesFS();
+    void procesarSolicitudesMMU();
 };
 
 CoordinadorSistema::CoordinadorSistema():cpu(pcb, planificador), administrador(gestor), mmu(gestor, administrador, memoria){
@@ -63,4 +64,14 @@ bool CoordinadorSistema::importarSolicitudesFS(){
         cout << "\nNo se encontraron solicitudes nuevas.\n";
     }
     return seImporto;
+}
+
+void CoordinadorSistema::procesarSolicitudesMMU(){
+    cout << "\n====================================\n";
+    cout << " PROCESANDO SOLICITUDES EN LA MMU\n";
+    cout << "====================================\n";
+    mmu.ejecutarCicloMMU("CPU/simfs/Asignacion","CPU/simfs/Ejecucion");
+    cout << "\nEstado actual de la memoria RAM:\n";
+    memoria.consultarMemoria();
+    cout << "\nMarcos libres: " << memoria.obtenerMarcosLibres() << "\n";
 }
