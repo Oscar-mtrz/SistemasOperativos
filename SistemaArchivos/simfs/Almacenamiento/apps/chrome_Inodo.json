@@ -2,7 +2,7 @@
     "name": "chrome.app",
     "path": "/apps/chrome.app",
     "type": "APP",
-    "requiredMemoryMB": 30,
+    "requiredMemoryMB": 20,
     "requiredDiskMB": 150,
     "priority": 3,
     "ticksRequired": 12,
@@ -17,5 +17,5 @@
         3
     ],
     "creationDate": "2026-12-15 10:17:41",
-    "lastAccessDate": "2026-12-15 10:17:41"
+    "lastAccessDate": "2026-12-15 18:56:47"
 }

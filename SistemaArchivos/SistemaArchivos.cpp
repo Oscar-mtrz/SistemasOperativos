@@ -1,5 +1,5 @@
 #include "SistemaArchivos.h"
-
+#include <nlohmann/json.hpp>
 #include <algorithm>
 #include <ctime>
 #include <filesystem>
@@ -7,8 +7,6 @@
 #include <iomanip>
 #include <iostream>
 #include <sstream>
-
-#include <nlohmann/json.hpp>
 #include <rapidcsv.h>
 
 using namespace std;

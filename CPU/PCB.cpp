@@ -2,6 +2,7 @@
 #include <iostream>
 #include <fstream>
 #include <filesystem>
+#include <nlohmann/json.hpp>
 std::string estadoATexto(Estado estado);
 
 AdministradorPCB::AdministradorPCB(){
@@ -249,4 +250,51 @@ bool AdministradorPCB::publicarProceso(
     std::cout << "Ejecucion: " << archivoEjecucion.string() << "\n";
 
     return true;
+}
+
+bool AdministradorPCB::importarYPublicar(const std::string& archivoEntrada, const std::string& carpetaAsignacion, const std::string& carpetaEjecucion){
+    namespace fs = std::filesystem;
+    using json = nlohmann::json;
+    // Abrir JSON generado por el Sistema de Archivos
+    std::ifstream archivo(archivoEntrada);
+    if (!archivo.is_open()){
+        std::cout << "No se pudo abrir el JSON del Sistema de Archivos.\n";
+        return false;
+    }
+    try {
+        json datos;
+        archivo >> datos;
+        archivo.close();
+        // Obtener datos de la aplicacion
+        std::string nombre = datos.at("name").get<std::string>();
+        int memoria = datos.at("requiredMemoryMB").get<int>();
+        int prioridad = datos.at("priority").get<int>();
+        int ticks = datos.at("ticksRequired").get<int>();
+        std::string estado = datos.at("status").get<std::string>();
+        if (estado != "NEW"){
+            std::cout << "La aplicacion no esta en estado NEW.\n";
+            return false;
+        }
+        // Crear proceso y asignar PID
+        int PID = crearProceso(nombre, memoria, ticks, prioridad);
+        if (PID == -1){
+            return false;
+        }
+        // Publicar proceso para la MMU
+        if (!publicarProceso(PID, carpetaAsignacion, carpetaEjecucion)){
+            return false;
+        }
+        std::cout << "Aplicacion importada correctamente: "
+                  << nombre << "\n";
+        // Renombrar el JSON para evitar importarlo otra vez
+        fs::rename(
+            archivoEntrada,
+            archivoEntrada + ".procesado"
+        );
+        return true;
+    }
+    catch (const std::exception& e){
+        std::cout << "Error al leer JSON: " << e.what() << "\n";
+        return false;
+    }
 }
