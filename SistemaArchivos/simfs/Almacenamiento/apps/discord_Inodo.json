@@ -2,7 +2,7 @@
     "name": "discord.app",
     "path": "/apps/discord.app",
     "type": "APP",
-    "requiredMemoryMB": 15,
+    "requiredMemoryMB": 20,
     "requiredDiskMB": 70,
     "priority": 5,
     "ticksRequired": 8,

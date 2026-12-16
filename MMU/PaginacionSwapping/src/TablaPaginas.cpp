@@ -12,14 +12,10 @@ bool GestorTablasPaginas::crearTabla(int pid, int memoriaMB) {
     }
     TablaPaginas nuevaTabla;
     nuevaTabla.pid=pid;
+    nuevaTabla.memoriaMB = memoriaMB;
     int cantidadPaginas=(memoriaMB+tamanio_pagina_MB-1)/tamanio_pagina_MB;
     for(int i=0; i<cantidadPaginas; i++){
-        Pagina nuevaPagina;
-        nuevaPagina.numeroPag=i;
-        nuevaPagina.pid=pid;
-        nuevaPagina.ubicacion=ubicacionPagina::SIN_ASIGNAR;
-        nuevaPagina.numeroMarco=-1;
-        nuevaPagina.bloqueSwap=-1;
+        Pagina nuevaPagina(i);
         int memoriaRestante=memoriaMB-(i*tamanio_pagina_MB);
         nuevaPagina.tamanioUtilizadoMB=min(memoriaRestante, tamanio_pagina_MB);
         nuevaTabla.paginas.push_back(nuevaPagina);

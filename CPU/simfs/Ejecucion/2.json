@@ -4,5 +4,5 @@
     "requiredMemoryMB": 10,
     "priority": 2,
     "ticksRemaining": 15,
-    "status": "New"
+    "status": "Terminated"
 }

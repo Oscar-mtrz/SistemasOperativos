@@ -2,7 +2,7 @@
     "name": "chrome.app",
     "path": "/apps/chrome.app",
     "type": "APP",
-    "requiredMemoryMB": 20,
+    "requiredMemoryMB": 30,
     "requiredDiskMB": 150,
     "priority": 3,
     "ticksRequired": 12,

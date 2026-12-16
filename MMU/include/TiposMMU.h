@@ -12,7 +12,7 @@ const int total_marcos = tamanio_ram_MB / tamanio_pagina_MB;
 const int total_bloques_swap = tamanio_swap_MB / tamanio_pagina_MB;
 
 enum class ubicacionPagina{
-    RAM, SWAP
+    SIN_ASIGNAR, RAM, SWAP
 };
 
 // Estados del flujo general del proyecto
